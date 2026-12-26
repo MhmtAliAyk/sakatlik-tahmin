@@ -167,6 +167,16 @@ $("add").onclick = () => {
   showResult(added, errors);
 };
 
+// Tek oyuncu formu (form sayfada varsa çalışır)
+$("single")?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = new FormData(event.target);
+  const line = ["oyuncu", "hafta", "dakika", "sprint", "uyku"].map((k) => form.get(k)).join(",");
+  const error = addRow(line);
+  showResult(error ? 0 : 1, error ? [error] : []);
+  if (!error) event.target.reset();
+});
+
 ["t", "s0", "s1", "s2"].forEach((i) => ($(i).oninput = draw));
 const views = ["uyarilar", "hesapla", "veri", "model", "etik"];
 function route() {
