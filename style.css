@@ -372,3 +372,11 @@ summary {
   background: var(--card);
   color: var(--ink);
 }
+
+/* Dar telefonlar */
+@media (max-width: 400px) {
+  main { padding-left: 0.75rem; padding-right: 0.75rem; }
+  nav a { font-size: 0.75rem; }
+  .num { font-size: 1.6rem; }
+  .row { flex-wrap: wrap; }
+}
