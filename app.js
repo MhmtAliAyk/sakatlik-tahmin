@@ -152,7 +152,17 @@ function showResult(added, errors) {
   $("msg").textContent =
     !added && !errors.length ? "En az bir satır girin." : `${added} satır eklendi. ${errors.join(". ")}`;
   if (added) $("msg").insertAdjacentHTML("beforeend", ' <a href="#uyarilar">Uyarıları gör</a>');
+  if (added) toast(`${added} kayıt eklendi`);
   draw();
+}
+
+function toast(text) {
+  const box = document.createElement("div");
+  box.className = "toast";
+  box.setAttribute("role", "status");
+  box.textContent = text;
+  document.body.append(box);
+  setTimeout(() => box.remove(), 3000);
 }
 
 $("add").onclick = () => {
