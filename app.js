@@ -132,44 +132,41 @@ function draw() {
 <div><h3>Model yanıldı: ${fake + miss} tahmin</h3>${box("i", "Boş alarm: uyardı, sakatlanmadı", 2)}${box("y", "Kaçırdı: uyarmadı, sakatlandı", 3)}</div></div>
 <details><summary>Ders için teknik terimler</summary><p>Duyarlılık (uyarılan sakat / tüm sakat): ${hit}/${inj}</p><p>Kesinlik (doğru uyarı / tüm uyarı): ${hit}/${warn}</p><p>Gerçek kullanımda daha çok hafta, sakatlık geçmişi ve uzman doğrulaması gerekir.</p></details>`;
 }
-$("add").onclick = () => {
-  let ok = 0;
-  const bad = [];
-  $("csv")
-    .value.split("\n")
-    .forEach((s, i) => {
-      const a = s
-        .trim()
-        .split(",")
-        .map((v) => v.trim());
-      if (!s.trim() || a[0] === "oyuncu") return;
-      const n = a.slice(1, 5).map(Number);
-      if (
-        (a.length !== 5 && a.length !== 6) ||
-        !/^O-\d{2}$/.test(a[0]) ||
-        a.slice(1, 5).includes("") ||
-        !n.every(Number.isFinite) ||
-        n[1] < 0 ||
-        n[1] > 600 ||
-        n[2] < 0 ||
-        n[2] > 200 ||
-        n[3] < 0 ||
-        n[3] > 14
-      ) {
-        bad.push(i + 1);
-        return;
-      }
-      latest[a[0]] = { o: a[0], w: n[0], x: n.slice(1) };
-      ok++;
-    });
+// Bir satırı denetler: sorun yoksa kaydeder ve "" döner, varsa nedeni döner.
+function addRow(line) {
+  const parts = line.split(",").map((v) => v.trim());
+  if (parts.length !== 5 && parts.length !== 6) return "5 alan olmalı";
+  if (!/^O-\d{2}$/.test(parts[0])) return "oyuncu kodu O-07 biçiminde olmalı";
+  const values = parts.slice(1, 5);
+  if (values.includes("")) return "boş alan var";
+  const [week, minutes, sprints, sleep] = values.map(Number);
+  if (!Number.isInteger(week) || week < 1) return "hafta 1 veya daha büyük tam sayı olmalı";
+  if (!(minutes >= 0 && minutes <= 600)) return "dakika 0-600 arasında olmalı";
+  if (!(sprints >= 0 && sprints <= 200)) return "sprint 0-200 arasında olmalı";
+  if (!(sleep >= 0 && sleep <= 14)) return "uyku 0-14 arasında olmalı";
+  latest[parts[0]] = { o: parts[0], w: week, x: [minutes, sprints, sleep] };
+  return "";
+}
+
+function showResult(added, errors) {
   $("msg").textContent =
-    `${ok} satır eklendi.` +
-    (bad.length
-      ? ` Reddedilen satır: ${bad.join(", ")}. Kod biçimini (O-07) ve sayıları kontrol edin; isim yazmayın.`
-      : "");
-  $("msg").insertAdjacentHTML("beforeend", ' <a href="#uyarilar">Uyarıları gör</a>');
+    !added && !errors.length ? "En az bir satır girin." : `${added} satır eklendi. ${errors.join(". ")}`;
+  if (added) $("msg").insertAdjacentHTML("beforeend", ' <a href="#uyarilar">Uyarıları gör</a>');
   draw();
+}
+
+$("add").onclick = () => {
+  let added = 0;
+  const errors = [];
+  $("csv").value.split("\n").forEach((line, i) => {
+    if (!line.trim() || line.trim().startsWith("oyuncu")) return;
+    const error = addRow(line);
+    if (error) errors.push(`Satır ${i + 1}: ${error}`);
+    else added++;
+  });
+  showResult(added, errors);
 };
+
 ["t", "s0", "s1", "s2"].forEach((i) => ($(i).oninput = draw));
 const views = ["uyarilar", "hesapla", "veri", "model", "etik"];
 function route() {
