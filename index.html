@@ -21,6 +21,16 @@
 <label>Günlük uyku (saat): <b id="v2"></b><input type="range" id="s2" min="4" max="9" step="0.1" value="6.5"></label>
 </div><div class="box" id="out" aria-live="polite"></div></div></section>
 <section data-v="veri"><h2>Yeni hafta verisi ekle</h2>
+<h3>Tek oyuncu ekle</h3>
+<form id="single" class="box">
+  <label>Oyuncu kodu <input name="oyuncu" required pattern="O-[0-9]{2}" placeholder="O-07" autocomplete="off"></label>
+  <label>Hafta <input name="hafta" type="number" min="1" step="1" required></label>
+  <label>Dakika <input name="dakika" type="number" min="0" max="600" required></label>
+  <label>Sprint sayısı <input name="sprint" type="number" min="0" max="200" required></label>
+  <label>Uyku (saat) <input name="uyku" type="number" min="0" max="14" step="0.1" required></label>
+  <button>Ekle</button>
+</form>
+<h3>Toplu ekle</h3>
 <p>Her satır: <code>oyuncu,hafta,dakika,sprint_sayisi,uyku_saat</code>. Burada <b>dakika</b>, o haftaki toplam antrenman süresidir. İsim yazmayın; yalnızca O-07 gibi kod kabul edilir. Veri bu sayfadan dışarı gönderilmez ve sayfa yenilenince silinir.</p>
 <textarea id="csv" aria-label="Yeni veri">O-07,13,330,74,5.2</textarea>
 <button id="add">Riski hesapla</button><p id="msg" role="status"></p></section>
