@@ -67,19 +67,21 @@ function why(x) {
 const $ = (id) => document.getElementById(id);
 const latest = {}; // her oyuncunun son haftası
 data.forEach((d) => (latest[d.o] = d));
+// Eşik her zaman 5-70 arasında kalır; geçersizse 25 alınır.
+const threshold = () => clamp(Number($("t").value) || 25, 5, 70);
 const level = (p) => {
   const n = Math.round(p * 100),
-    T = +$("t").value;
+    T = threshold();
   return n >= T ? ["y", "Uyarı: yüksek risk"] : n >= T / 2 ? ["i", "İzle"] : ["o", "Düşük risk"];
 };
 const card = (d) => {
   const p = risk(d.x),
     [c, l] = level(p),
     n = Math.round(p * 100);
-  return `<article class="box ${c}"><div class="row"><span class="code">${d.o}</span><b>${l}</b><span class="num">%${n}</span></div><div class="bar" style="--p:${n}%;--t:${$("t").value}%"><i></i><s></s></div><div>Etken: ${why(d.x)}</div><small>${d.w}. hafta: antrenman ${d.x[0]} dk, ${d.x[1]} sprint, ${d.x[2]} sa uyku</small></article>`;
+  return `<article class="box ${c}"><div class="row"><span class="code">${d.o}</span><b>${l}</b><span class="num">%${n}</span></div><div class="bar" style="--p:${n}%;--t:${threshold()}%"><i></i><s></s></div><div>Etken: ${why(d.x)}</div><small>${d.w}. hafta: antrenman ${d.x[0]} dk, ${d.x[1]} sprint, ${d.x[2]} sa uyku</small></article>`;
 };
 function draw() {
-  const T = +$("t").value,
+  const T = threshold(),
     h = Math.ceil(T / 2);
   $("tv").textContent = "%" + T;
   $("rule").innerHTML =
