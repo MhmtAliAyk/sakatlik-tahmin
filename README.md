@@ -27,3 +27,15 @@ Basketbol takımının sağlık ekibi için antrenman yükünden sakatlık riski
 9. Etik sekmesinin tasarımını daha simetrik hale getir
 10. Etik açıklamaları anlaşılmıyor; dakikaların kimlikle ne ilgisi olduğunu açıkla? (özet)
 
+## Kod denetimi notları
+
+* Girişler hem HTML (`required`, `min`, `max`, `pattern`) hem JavaScript (`addRow`) ile denetlenir.
+* Kod biçimi denetlendiği için isim kabul edilmez; reddedilen içerik ekrana yazılmaz.
+* Gizli anahtar, sunucu ve veri saklama yoktur.
+* Uyarı eşiği 5-70 arasında tutulur.
+* Eksikler: giriş koruması yok, veri yapay, gerçek hayatta doğrulanmadı.
+
+## Yapay zekâ kullanım beyanı
+
+Kod, arayüz, metinler ve commit planı Anthropic'in Claude asistanının desteğiyle hazırlandı. İstekleri ben verdim, sonuçları inceleyip değişiklik istedim ve adımları GitHub'a ben uyguladım.
+
