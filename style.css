@@ -338,3 +338,17 @@ summary {
     grid-template-columns: 1fr;
   }
 }
+
+/* Onay bildirimi */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 20;
+  white-space: nowrap;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0.7rem 1.2rem;
+  border-radius: 8px;
+}
