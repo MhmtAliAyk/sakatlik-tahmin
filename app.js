@@ -117,7 +117,7 @@ function draw() {
     inj = hit + miss,
     warn = hit + fake;
   const box = (c, title, i) =>
-    `<div class="box ${c}"><p><b>${title}</b> (${g[i].length} tahmin)</p>${[12]
+    `<div class="box ${c}"><p><b>${title}</b> (${g[i].length} tahmin)</p>${[10, 11, 12]
       .map(
         (w) =>
           `<p>${w}. hafta</p><div class="chips">${
